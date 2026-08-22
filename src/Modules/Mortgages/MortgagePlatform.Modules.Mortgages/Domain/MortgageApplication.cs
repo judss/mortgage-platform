@@ -1,3 +1,5 @@
+using MortgagePlatform.Modules.Mortgages.Domain.Events;
+
 namespace MortgagePlatform.Modules.Mortgages.Domain;
 
 public sealed class MortgageApplication
@@ -10,6 +12,9 @@ public sealed class MortgageApplication
     public DateTimeOffset ApplicationStartedAt { get; private set; }
     public DateTimeOffset? SubmittedAt { get; private set; }
     public Guid AssignedBrokerUserId { get; private set; }
+
+    private readonly List<IDomainEvent> _domainEvents = [];
+    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
     private MortgageApplication()
     {
@@ -52,5 +57,11 @@ public sealed class MortgageApplication
 
         Status = MortgageApplicationStatus.Submitted;
         SubmittedAt = DateTimeOffset.UtcNow;
+
+        _domainEvents.Add(
+        new MortgageApplicationSubmitted(
+            Id,
+            CustomerId,
+            SubmittedAt.Value));
     }
 }
