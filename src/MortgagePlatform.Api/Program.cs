@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using MortgagePlatform.Modules.Mortgages.Application.Abstractions;
 using MortgagePlatform.Modules.Mortgages.Application.CreateMortgageApplication;
 using MortgagePlatform.Modules.Mortgages.Infrastructure.Persistence;
+using MortgagePlatform.Api.Infrastructure.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,9 @@ builder.Services.AddDbContext<MortgagesDbContext>(options =>
 builder.Services.AddScoped<IMortgageApplicationRepository, MortgageApplicationRepository>();
 builder.Services.AddScoped<CreateMortgageApplicationHandler>();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -27,6 +31,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+app.UseExceptionHandler();
 app.UseHttpsRedirection();
 
 app.MapPost(
