@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: mortgage-platform-postgres
+    environment:
+      POSTGRES_DB: mortgage_platform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - mortgage-platform-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  mortgage-platform-postgres-data:
