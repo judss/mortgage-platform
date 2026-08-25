@@ -23,4 +23,17 @@ public sealed class MortgageApplicationRepository
 
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<MortgageApplication?> GetByIdAsync(Guid mortgageApplicationId, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.MortgageApplications.FindAsync(
+        [mortgageApplicationId],
+        cancellationToken);
+    }
+
+    public Task SaveChangesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return _dbContext.SaveChangesAsync(cancellationToken);
+    }
 }

@@ -185,13 +185,33 @@ public class MortgageApplicationTests
     private sealed class FakeMortgageApplicationRepository
     : IMortgageApplicationRepository
     {
+        private MortgageApplication? _seedApplication;
         public MortgageApplication? AddedApplication { get; private set; }
+        public bool SaveChangesCalled { get; private set; }
+
+        public void Seed(MortgageApplication application)
+        {
+            _seedApplication = application;
+        }
 
         public Task AddAsync(
             MortgageApplication application,
             CancellationToken cancellationToken = default)
         {
             AddedApplication = application;
+            return Task.CompletedTask;
+        }
+
+        public Task<MortgageApplication?> GetByIdAsync(
+            Guid mortgageApplicationId,
+            CancellationToken cancellationToken = default)
+        {    
+            return Task.FromResult(_seedApplication);
+        }
+
+        public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            SaveChangesCalled = true;
             return Task.CompletedTask;
         }
     }
