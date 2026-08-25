@@ -9,6 +9,12 @@ build:
 test:
 	dotnet test
 
+verify: 
+	dotnet clean 
+	dotnet restore 
+	dotnet build 
+	dotnet test
+
 db-up:
 	docker compose up -d
 
